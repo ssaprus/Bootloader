@@ -1,5 +1,13 @@
-#!/usr/bin/env python3
-"""Whisper BL application updates over Nordic Legacy DFU (Python 3.11+, pip install bleak)."""
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["bleak>=3.1"]
+# ///
+"""Whisper BL application updates over Nordic Legacy DFU.
+
+Run with uv, which installs the dependencies: uv run whisper_ota.py scan
+Or with Python 3.11+ after pip install bleak: python3 whisper_ota.py scan
+"""
 
 import argparse
 import asyncio
@@ -269,7 +277,7 @@ async def run(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("scan", help="list Whisper BL devices in BLE DFU mode")
     info = sub.add_parser("info", help="show board, firmware and BLE payload limit")
